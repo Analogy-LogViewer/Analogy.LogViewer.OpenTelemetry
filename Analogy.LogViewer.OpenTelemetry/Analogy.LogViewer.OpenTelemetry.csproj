@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<TargetFrameworks>net10.0-windows;net9.0-windows;net8.0-windows;net48</TargetFrameworks>
-		<VersionPrefix>0.2.0</VersionPrefix>
+		<TargetFrameworks>net11.0-windows;net10.0-windows;net48</TargetFrameworks>
+		<VersionPrefix>10.0.0</VersionPrefix>
 		<VersionSuffix></VersionSuffix>
 		<UseWindowsForms>true</UseWindowsForms>
 		<Authors>Lior Banai</Authors>
@@ -9,7 +9,7 @@
 		<Product>Analogy.LogViewer.OpenTelemetry</Product>
 		<PackageId>Analogy.LogViewer.OpenTelemetry</PackageId>
 		<RootNamespace>Analogy.LogViewer.OpenTelemetry</RootNamespace>
-		<Copyright>Lior Banai 2026</Copyright>
+		<Copyright>Lior Banai 2027</Copyright>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageProjectUrl>https://github.com/Analogy-LogViewer/Analogy.LogViewer.OpenTelemetry</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/Analogy-LogViewer/Analogy.LogViewer.OpenTelemetry</RepositoryUrl>
@@ -19,7 +19,9 @@
 		<PackageReleaseNotes>Open Telemetry Collector</PackageReleaseNotes>
 		<NeutralLanguage>en-US</NeutralLanguage>
 	</PropertyGroup>
-
+	<PropertyGroup Condition=" '$(TargetFramework)' == 'net11.0' or '$(TargetFramework)' == 'net10.0' ">
+		<IsAotCompatible>true</IsAotCompatible>
+	</PropertyGroup>
 	<ItemGroup>
 		<PackageReference Include="Analogy.CommonUtilities" />
 		<PackageReference Include="Analogy.LogViewer.Interfaces" />
@@ -38,7 +40,7 @@
 			<PackagePath></PackagePath>
 		</None>
 	</ItemGroup>
-	<ItemGroup Condition=" '$(TargetFramework)' == 'net8.0-windows' or '$(TargetFramework)' == 'net9.0-windows' or '$(TargetFramework)' == 'net10.0-windows'">
+	<ItemGroup Condition=" '$(TargetFramework)' == 'net11.0-windows' or '$(TargetFramework)' == 'net10.0-windows'">
 		<PackageReference Include="Grpc.AspNetCore" />
 	</ItemGroup>
 	<ItemGroup>
