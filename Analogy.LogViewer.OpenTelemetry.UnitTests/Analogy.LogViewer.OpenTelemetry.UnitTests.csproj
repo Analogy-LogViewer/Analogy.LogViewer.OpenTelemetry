@@ -20,8 +20,4 @@
   <ItemGroup>
     <ProjectReference Include="..\Analogy.LogViewer.OpenTelemetry\Analogy.LogViewer.OpenTelemetry.csproj" />
   </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Update="Microsoft.CodeAnalysis.CSharp.CodeStyle" />
-  </ItemGroup>
 </Project>
